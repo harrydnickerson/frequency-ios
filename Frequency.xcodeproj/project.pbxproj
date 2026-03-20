@@ -7,20 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0B0B1F0F00B81011C9895884 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 71466AD46270229C3747448C /* FirebaseAuth */; };
 		10BBA10C5413C0B98915B950 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9843975BE4FCF371927AF20 /* ContentView.swift */; };
 		13D9E2C4D77A7F462B267F38 /* LobbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFB19A0E7C9D89C9744D7706 /* LobbyView.swift */; };
 		174DE2003A389C16B7EF3C5A /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 168CB6AF98155ECF2CE7B200 /* GameView.swift */; };
 		293D22C8ECB36FBA59E34101 /* GameModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B8B4F63F6651E2024E362A /* GameModels.swift */; };
 		2AEB689DA1034C1E6C95CB9B /* ClueTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD58A4CD12272309BB085CEE /* ClueTimerView.swift */; };
 		2D5B8866928A8CC5A19469F0 /* RoomStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F58E5EEB0D090AFB4133D6B2 /* RoomStore.swift */; };
-		481E035DAFF2B2968AD402C5 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = C783FB6A7C275DAB72E998CF /* FirebaseFirestore */; };
 		4D82FEDDA8AA18BEFD81920D /* PlayerListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF761F3AD9DE10E8C23B7A66 /* PlayerListView.swift */; };
 		89AD81EDCD0CBFC4739EF8FD /* SpectrumSliderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A8014E80ACF0796A529004 /* SpectrumSliderView.swift */; };
 		8C30D2BB07BF04DB8680A582 /* Scoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7366A51658E4F1A6B0024E24 /* Scoring.swift */; };
 		90216A39D85473F7333C13FC /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFD542925D7C87963DC9B862 /* HomeView.swift */; };
+		A4B89EF4090326B7832D5F96 /* LocalBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E2FADF265B396A1687FA03B /* LocalBackend.swift */; };
 		B718F69FC0DACF85F82A02C0 /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC8F156A75893106E6C42160 /* GameOverView.swift */; };
-		C8B814A225B862C25B68276F /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 46F172E43C06B2A928760A0F /* FirebaseCore */; };
 		CA93162C477A8764E9D0410A /* FrequencyTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BBE7C4F22F36AE47D628004 /* FrequencyTheme.swift */; };
 		CF43FB74714E711CC965551C /* PlayerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 802D13996782C324A9E72C6C /* PlayerStore.swift */; };
 		D23210544A683B61B0EE7959 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA24AFD196431F60DC5CC3B0 /* Constants.swift */; };
@@ -32,6 +30,7 @@
 
 /* Begin PBXFileReference section */
 		168CB6AF98155ECF2CE7B200 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		1E2FADF265B396A1687FA03B /* LocalBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalBackend.swift; sourceTree = "<group>"; };
 		33678C9A64A3E5CE08808014 /* SoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundService.swift; sourceTree = "<group>"; };
 		420823E98E6EF9F39B6344B7 /* Frequency.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Frequency.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7366A51658E4F1A6B0024E24 /* Scoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scoring.swift; sourceTree = "<group>"; };
@@ -53,19 +52,6 @@
 		FD58A4CD12272309BB085CEE /* ClueTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClueTimerView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFrameworksBuildPhase section */
-		2CF3EC30993FC89C826B5F99 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				C8B814A225B862C25B68276F /* FirebaseCore in Frameworks */,
-				0B0B1F0F00B81011C9895884 /* FirebaseAuth in Frameworks */,
-				481E035DAFF2B2968AD402C5 /* FirebaseFirestore in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
-
 /* Begin PBXGroup section */
 		0491F15A872C9831BD7B247B /* Views */ = {
 			isa = PBXGroup;
@@ -82,6 +68,7 @@
 		306E90EC986E298747B1B06C /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				1E2FADF265B396A1687FA03B /* LocalBackend.swift */,
 				C20A403CF2073A8C60AEEC28 /* RoomService.swift */,
 				33678C9A64A3E5CE08808014 /* SoundService.swift */,
 			);
@@ -165,7 +152,6 @@
 			buildConfigurationList = 944B11108838D188A56ADD04 /* Build configuration list for PBXNativeTarget "Frequency" */;
 			buildPhases = (
 				3567DA96ABBD2CBAC79FBC22 /* Sources */,
-				2CF3EC30993FC89C826B5F99 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -173,9 +159,6 @@
 			);
 			name = Frequency;
 			packageProductDependencies = (
-				46F172E43C06B2A928760A0F /* FirebaseCore */,
-				71466AD46270229C3747448C /* FirebaseAuth */,
-				C783FB6A7C275DAB72E998CF /* FirebaseFirestore */,
 			);
 			productName = Frequency;
 			productReference = 420823E98E6EF9F39B6344B7 /* Frequency.app */;
@@ -201,9 +184,6 @@
 			);
 			mainGroup = 762C417E6B5F8042DF4220CB;
 			minimizedProjectReferenceProxies = 1;
-			packageReferences = (
-				E50540713385304A5F9315F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
-			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 9B01CC6B814352B7ACFA6795 /* Products */;
 			projectDirPath = "";
@@ -229,6 +209,7 @@
 				174DE2003A389C16B7EF3C5A /* GameView.swift in Sources */,
 				90216A39D85473F7333C13FC /* HomeView.swift in Sources */,
 				13D9E2C4D77A7F462B267F38 /* LobbyView.swift in Sources */,
+				A4B89EF4090326B7832D5F96 /* LocalBackend.swift in Sources */,
 				4D82FEDDA8AA18BEFD81920D /* PlayerListView.swift in Sources */,
 				CF43FB74714E711CC965551C /* PlayerStore.swift in Sources */,
 				F228238FCA181E8C1DA4CFDF /* RoomCode.swift in Sources */,
@@ -426,35 +407,6 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		E50540713385304A5F9315F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 10.25.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		46F172E43C06B2A928760A0F /* FirebaseCore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E50540713385304A5F9315F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseCore;
-		};
-		71466AD46270229C3747448C /* FirebaseAuth */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E50540713385304A5F9315F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAuth;
-		};
-		C783FB6A7C275DAB72E998CF /* FirebaseFirestore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E50540713385304A5F9315F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseFirestore;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = EBDA4E433E276053A4CFB463 /* Project object */;
 }

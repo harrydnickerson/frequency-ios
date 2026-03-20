@@ -1,13 +1,11 @@
 import Foundation
-import FirebaseAuth
-import FirebaseFirestore
 
-// MARK: - Auth
+// MARK: - Auth (local stub — replace with Firebase Anonymous Auth tomorrow)
+
+private var _localPlayerId: String = UUID().uuidString
 
 func ensureAuth() async throws -> String {
-    if let uid = Auth.auth().currentUser?.uid { return uid }
-    let result = try await Auth.auth().signInAnonymously()
-    return result.user.uid
+    _localPlayerId
 }
 
 // MARK: - Room Lifecycle
@@ -26,155 +24,109 @@ func createRoom(playerName: String, cluesPerPlayer: Int = defaultCluesPerPlayer)
         teamScore: 0,
         createdAt: Date().timeIntervalSince1970 * 1000
     )
-    try Firestore.firestore().collection("rooms").document(code).setData(from: room)
+    await LocalBackend.shared.setRoom(room)
     return (code, playerId)
 }
 
 func joinRoom(code: String, playerName: String) async throws -> String {
     let playerId = try await ensureAuth()
-    let ref      = Firestore.firestore().collection("rooms").document(code)
-    let snap     = try await ref.getDocument()
+    var room = try await LocalBackend.shared.getRoom(code)
 
-    guard snap.exists else { throw FreqError.roomNotFound }
-    let room = try snap.data(as: Room.self)
-
-    if room.phase != "lobby"          { throw FreqError.gameInProgress }
-    if room.players.count >= maxPlayers { throw FreqError.roomFull }
+    if room.phase != "lobby"              { throw FreqError.gameInProgress }
+    if room.players.count >= maxPlayers   { throw FreqError.roomFull }
     if room.players.contains(where: { $0.id == playerId }) { return playerId }
 
     let player = Player(id: playerId, name: playerName, isHost: false)
-    try await ref.updateData(["players": FieldValue.arrayUnion([try Firestore.Encoder().encode(player)])])
+    room.players.append(player)
+    await LocalBackend.shared.setRoom(room)
     return playerId
 }
 
 // MARK: - Game Flow
 
 func startGame(code: String, hostId: String) async throws {
-    let ref  = Firestore.firestore().collection("rooms").document(code)
-    let snap = try await ref.getDocument()
-    guard snap.exists else { throw FreqError.roomNotFound }
-    let room = try snap.data(as: Room.self)
-
+    var room = try await LocalBackend.shared.getRoom(code)
     guard room.hostId == hostId            else { throw FreqError.notHost }
     guard room.players.count >= minPlayers else { throw FreqError.notEnoughPlayers }
 
-    let round = buildRound(players: room.players, cluesPerPlayer: room.settings.cluesPerPlayer)
-    let roundData = try Firestore.Encoder().encode(round)
-    try await ref.updateData(["phase": "clue_giving", "round": roundData])
+    room.round = buildRound(players: room.players, cluesPerPlayer: room.settings.cluesPerPlayer)
+    room.phase = "clue_giving"
+    await LocalBackend.shared.setRoom(room)
 }
 
 func submitClues(code: String, playerId: String, clues: [String]) async throws {
-    let ref = Firestore.firestore().collection("rooms").document(code)
+    var room  = try await LocalBackend.shared.getRoom(code)
+    guard var round = room.round else { return }
 
-    try await Firestore.firestore().runTransaction { transaction, errorPointer in
-        let snap: DocumentSnapshot
-        do { snap = try transaction.getDocument(ref) }
-        catch { errorPointer?.pointee = error as NSError; return nil }
-
-        guard snap.exists else { errorPointer?.pointee = FreqError.roomNotFound as NSError; return nil }
-
-        do {
-            var room = try snap.data(as: Room.self)
-            guard var round = room.round else { return nil }
-
-            var cardIndex = 0
-            for i in 0..<round.subRounds.count {
-                if round.subRounds[i].ownerId == playerId {
-                    round.subRounds[i].clue = clues[safe: cardIndex] ?? ""
-                    cardIndex += 1
-                }
-            }
-            round.clueSubmissions[playerId] = true
-            let allSubmitted = room.players.allSatisfy { round.clueSubmissions[$0.id] == true }
-            room.round = round
-
-            let roundData = try Firestore.Encoder().encode(round)
-            var updates: [String: Any] = ["round": roundData]
-            if allSubmitted { updates["phase"] = "guessing" }
-            transaction.updateData(updates, forDocument: ref)
-        } catch {
-            errorPointer?.pointee = error as NSError
+    var cardIndex = 0
+    for i in 0..<round.subRounds.count {
+        if round.subRounds[i].ownerId == playerId {
+            round.subRounds[i].clue = clues[safe: cardIndex] ?? ""
+            cardIndex += 1
         }
-        return nil
     }
+    round.clueSubmissions[playerId] = true
+    let allSubmitted = room.players.allSatisfy { round.clueSubmissions[$0.id] == true }
+    room.round = round
+    if allSubmitted { room.phase = "guessing" }
+    await LocalBackend.shared.setRoom(room)
 }
 
 func submitGuess(code: String, playerId: String, position: Double) async throws {
-    let ref = Firestore.firestore().collection("rooms").document(code)
+    var room = try await LocalBackend.shared.getRoom(code)
+    guard var round = room.round else { return }
 
-    try await Firestore.firestore().runTransaction { transaction, errorPointer in
-        let snap: DocumentSnapshot
-        do { snap = try transaction.getDocument(ref) }
-        catch { errorPointer?.pointee = error as NSError; return nil }
+    let idx = round.currentSubRound
+    guard idx < round.subRounds.count else { return }
+    var sub = round.subRounds[idx]
 
-        guard snap.exists else { errorPointer?.pointee = FreqError.roomNotFound as NSError; return nil }
+    sub.guesses[playerId] = position
+    let guessers = room.players.filter { $0.id != sub.ownerId }
 
-        do {
-            var room = try snap.data(as: Room.self)
-            guard var round = room.round else { return nil }
-
-            let idx = round.currentSubRound
-            guard idx < round.subRounds.count else { return nil }
-            var sub = round.subRounds[idx]
-
-            sub.guesses[playerId] = position
-            let guessers = room.players.filter { $0.id != sub.ownerId }
-
-            if guessers.allSatisfy({ sub.guesses[$0.id] != nil }) {
-                var scores: [String: Int] = [:]
-                var total = 0
-                for (pid, pos) in sub.guesses {
-                    let pts = calculateScore(target: sub.targetPosition, guess: pos)
-                    scores[pid] = pts
-                    total += pts
-                }
-                sub.scores        = scores
-                sub.subRoundScore = total
-                sub.revealed      = true
-            }
-            round.subRounds[idx] = sub
-            room.round = round
-
-            let roundData = try Firestore.Encoder().encode(round)
-            transaction.updateData(["round": roundData], forDocument: ref)
-        } catch {
-            errorPointer?.pointee = error as NSError
+    if guessers.allSatisfy({ sub.guesses[$0.id] != nil }) {
+        var scores: [String: Int] = [:]
+        var total = 0
+        for (pid, pos) in sub.guesses {
+            let pts = calculateScore(target: sub.targetPosition, guess: pos)
+            scores[pid] = pts
+            total += pts
         }
-        return nil
+        sub.scores        = scores
+        sub.subRoundScore = total
+        sub.revealed      = true
     }
+    round.subRounds[idx] = sub
+    room.round = round
+    await LocalBackend.shared.setRoom(room)
 }
 
 func advanceSubRound(code: String, room: Room) async throws {
-    let ref        = Firestore.firestore().collection("rooms").document(code)
-    let round      = room.round!
-    let next       = round.currentSubRound + 1
+    var updated = room
+    guard let round = updated.round else { return }
+    let next = round.currentSubRound + 1
 
     if next >= round.subRounds.count {
         let total = round.subRounds.reduce(0) { $0 + $1.subRoundScore }
-        try await ref.updateData([
-            "teamScore": FieldValue.increment(Int64(total)),
-            "phase":     "game_over",
-        ])
+        updated.teamScore += total
+        updated.phase      = "game_over"
     } else {
-        var newRound = round
-        newRound.currentSubRound = next
-        let roundData = try Firestore.Encoder().encode(newRound)
-        try await ref.updateData(["round": roundData])
+        updated.round!.currentSubRound = next
     }
+    await LocalBackend.shared.setRoom(updated)
 }
 
 // MARK: - Round Builder
 
 private func buildRound(players: [Player], cluesPerPlayer: Int) -> RoundState {
     let totalCards = players.count * cluesPerPlayer
-    var spectrums  = presetSpectrums.shuffled().prefix(totalCards).map { $0 }
+    let spectrums  = presetSpectrums.shuffled().prefix(totalCards)
 
     var subs: [SubRoundState] = []
     for (pi, player) in players.enumerated() {
         for j in 0..<cluesPerPlayer {
             subs.append(SubRoundState(
                 ownerId:        player.id,
-                spectrum:       spectrums[pi * cluesPerPlayer + j],
+                spectrum:       spectrums[spectrums.startIndex + pi * cluesPerPlayer + j],
                 targetPosition: Double.random(in: 10...90).rounded(),
                 clue:           "",
                 guesses:        [:],

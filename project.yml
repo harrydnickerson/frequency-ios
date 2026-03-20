@@ -5,10 +5,11 @@ options:
     iOS: "17.0"
   defaultConfig: Debug
 
-packages:
-  Firebase:
-    url: https://github.com/firebase/firebase-ios-sdk
-    from: 10.25.0
+# Firebase packages removed — add back tomorrow:
+# packages:
+#   Firebase:
+#     url: https://github.com/firebase/firebase-ios-sdk
+#     from: 10.25.0
 
 targets:
   Frequency:
@@ -23,14 +24,14 @@ targets:
           UIColorName: LaunchBackgroundColor
         CFBundleDisplayName: Frequency
         UIUserInterfaceStyle: Dark
-        NSMicrophoneUsageDescription: ""
-    dependencies:
-      - package: Firebase
-        product: FirebaseCore
-      - package: Firebase
-        product: FirebaseAuth
-      - package: Firebase
-        product: FirebaseFirestore
+    # Firebase dependencies removed — add back tomorrow:
+    # dependencies:
+    #   - package: Firebase
+    #     product: FirebaseCore
+    #   - package: Firebase
+    #     product: FirebaseAuth
+    #   - package: Firebase
+    #     product: FirebaseFirestore
     settings:
       base:
         SWIFT_VERSION: "5.9"
