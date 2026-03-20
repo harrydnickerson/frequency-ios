@@ -1,0 +1,460 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B0B1F0F00B81011C9895884 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 71466AD46270229C3747448C /* FirebaseAuth */; };
+		10BBA10C5413C0B98915B950 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9843975BE4FCF371927AF20 /* ContentView.swift */; };
+		13D9E2C4D77A7F462B267F38 /* LobbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFB19A0E7C9D89C9744D7706 /* LobbyView.swift */; };
+		174DE2003A389C16B7EF3C5A /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 168CB6AF98155ECF2CE7B200 /* GameView.swift */; };
+		293D22C8ECB36FBA59E34101 /* GameModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B8B4F63F6651E2024E362A /* GameModels.swift */; };
+		2AEB689DA1034C1E6C95CB9B /* ClueTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD58A4CD12272309BB085CEE /* ClueTimerView.swift */; };
+		2D5B8866928A8CC5A19469F0 /* RoomStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F58E5EEB0D090AFB4133D6B2 /* RoomStore.swift */; };
+		481E035DAFF2B2968AD402C5 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = C783FB6A7C275DAB72E998CF /* FirebaseFirestore */; };
+		4D82FEDDA8AA18BEFD81920D /* PlayerListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF761F3AD9DE10E8C23B7A66 /* PlayerListView.swift */; };
+		89AD81EDCD0CBFC4739EF8FD /* SpectrumSliderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A8014E80ACF0796A529004 /* SpectrumSliderView.swift */; };
+		8C30D2BB07BF04DB8680A582 /* Scoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7366A51658E4F1A6B0024E24 /* Scoring.swift */; };
+		90216A39D85473F7333C13FC /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFD542925D7C87963DC9B862 /* HomeView.swift */; };
+		B718F69FC0DACF85F82A02C0 /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC8F156A75893106E6C42160 /* GameOverView.swift */; };
+		C8B814A225B862C25B68276F /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 46F172E43C06B2A928760A0F /* FirebaseCore */; };
+		CA93162C477A8764E9D0410A /* FrequencyTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BBE7C4F22F36AE47D628004 /* FrequencyTheme.swift */; };
+		CF43FB74714E711CC965551C /* PlayerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 802D13996782C324A9E72C6C /* PlayerStore.swift */; };
+		D23210544A683B61B0EE7959 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA24AFD196431F60DC5CC3B0 /* Constants.swift */; };
+		DAE54C9B6A84D48C65DBEB83 /* SoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33678C9A64A3E5CE08808014 /* SoundService.swift */; };
+		EAA9F04E005BE33D22B663EC /* RoomService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20A403CF2073A8C60AEEC28 /* RoomService.swift */; };
+		F228238FCA181E8C1DA4CFDF /* RoomCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46A98DD997F1CF3572BD680 /* RoomCode.swift */; };
+		F321C3A09B36659AFEFFE2FA /* FrequencyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6E908F6AA7BC9F95205C6F5 /* FrequencyApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		168CB6AF98155ECF2CE7B200 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		33678C9A64A3E5CE08808014 /* SoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundService.swift; sourceTree = "<group>"; };
+		420823E98E6EF9F39B6344B7 /* Frequency.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Frequency.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7366A51658E4F1A6B0024E24 /* Scoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scoring.swift; sourceTree = "<group>"; };
+		7BBE7C4F22F36AE47D628004 /* FrequencyTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrequencyTheme.swift; sourceTree = "<group>"; };
+		802D13996782C324A9E72C6C /* PlayerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerStore.swift; sourceTree = "<group>"; };
+		929099CB417990094B9D93FF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B6E908F6AA7BC9F95205C6F5 /* FrequencyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrequencyApp.swift; sourceTree = "<group>"; };
+		BFD542925D7C87963DC9B862 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		C20A403CF2073A8C60AEEC28 /* RoomService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomService.swift; sourceTree = "<group>"; };
+		CA24AFD196431F60DC5CC3B0 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		CC8F156A75893106E6C42160 /* GameOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverView.swift; sourceTree = "<group>"; };
+		CF761F3AD9DE10E8C23B7A66 /* PlayerListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerListView.swift; sourceTree = "<group>"; };
+		D9843975BE4FCF371927AF20 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		E1B8B4F63F6651E2024E362A /* GameModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModels.swift; sourceTree = "<group>"; };
+		EFB19A0E7C9D89C9744D7706 /* LobbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyView.swift; sourceTree = "<group>"; };
+		F46A98DD997F1CF3572BD680 /* RoomCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomCode.swift; sourceTree = "<group>"; };
+		F58E5EEB0D090AFB4133D6B2 /* RoomStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomStore.swift; sourceTree = "<group>"; };
+		F5A8014E80ACF0796A529004 /* SpectrumSliderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpectrumSliderView.swift; sourceTree = "<group>"; };
+		FD58A4CD12272309BB085CEE /* ClueTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClueTimerView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2CF3EC30993FC89C826B5F99 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C8B814A225B862C25B68276F /* FirebaseCore in Frameworks */,
+				0B0B1F0F00B81011C9895884 /* FirebaseAuth in Frameworks */,
+				481E035DAFF2B2968AD402C5 /* FirebaseFirestore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0491F15A872C9831BD7B247B /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				CC8F156A75893106E6C42160 /* GameOverView.swift */,
+				168CB6AF98155ECF2CE7B200 /* GameView.swift */,
+				BFD542925D7C87963DC9B862 /* HomeView.swift */,
+				EFB19A0E7C9D89C9744D7706 /* LobbyView.swift */,
+				35B802583CB2CF59F31B2AC5 /* Components */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		306E90EC986E298747B1B06C /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				C20A403CF2073A8C60AEEC28 /* RoomService.swift */,
+				33678C9A64A3E5CE08808014 /* SoundService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		35B802583CB2CF59F31B2AC5 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				FD58A4CD12272309BB085CEE /* ClueTimerView.swift */,
+				CF761F3AD9DE10E8C23B7A66 /* PlayerListView.swift */,
+				F5A8014E80ACF0796A529004 /* SpectrumSliderView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		468C22ED9CE6C75E9D77A145 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E1B8B4F63F6651E2024E362A /* GameModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		58C8E0185262A4E1143A75ED /* Stores */ = {
+			isa = PBXGroup;
+			children = (
+				802D13996782C324A9E72C6C /* PlayerStore.swift */,
+				F58E5EEB0D090AFB4133D6B2 /* RoomStore.swift */,
+			);
+			path = Stores;
+			sourceTree = "<group>";
+		};
+		5FCB4173B5E536453282DACE /* Lib */ = {
+			isa = PBXGroup;
+			children = (
+				CA24AFD196431F60DC5CC3B0 /* Constants.swift */,
+				7BBE7C4F22F36AE47D628004 /* FrequencyTheme.swift */,
+				F46A98DD997F1CF3572BD680 /* RoomCode.swift */,
+				7366A51658E4F1A6B0024E24 /* Scoring.swift */,
+			);
+			path = Lib;
+			sourceTree = "<group>";
+		};
+		762C417E6B5F8042DF4220CB = {
+			isa = PBXGroup;
+			children = (
+				A21AE4B284A6FB2F8FE22314 /* Frequency */,
+				9B01CC6B814352B7ACFA6795 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9B01CC6B814352B7ACFA6795 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				420823E98E6EF9F39B6344B7 /* Frequency.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A21AE4B284A6FB2F8FE22314 /* Frequency */ = {
+			isa = PBXGroup;
+			children = (
+				D9843975BE4FCF371927AF20 /* ContentView.swift */,
+				B6E908F6AA7BC9F95205C6F5 /* FrequencyApp.swift */,
+				929099CB417990094B9D93FF /* Info.plist */,
+				5FCB4173B5E536453282DACE /* Lib */,
+				468C22ED9CE6C75E9D77A145 /* Models */,
+				306E90EC986E298747B1B06C /* Services */,
+				58C8E0185262A4E1143A75ED /* Stores */,
+				0491F15A872C9831BD7B247B /* Views */,
+			);
+			path = Frequency;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		045F674559E6949EEDB40CDF /* Frequency */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 944B11108838D188A56ADD04 /* Build configuration list for PBXNativeTarget "Frequency" */;
+			buildPhases = (
+				3567DA96ABBD2CBAC79FBC22 /* Sources */,
+				2CF3EC30993FC89C826B5F99 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Frequency;
+			packageProductDependencies = (
+				46F172E43C06B2A928760A0F /* FirebaseCore */,
+				71466AD46270229C3747448C /* FirebaseAuth */,
+				C783FB6A7C275DAB72E998CF /* FirebaseFirestore */,
+			);
+			productName = Frequency;
+			productReference = 420823E98E6EF9F39B6344B7 /* Frequency.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EBDA4E433E276053A4CFB463 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 85852BFF40BAB24A57C2AA60 /* Build configuration list for PBXProject "Frequency" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 762C417E6B5F8042DF4220CB;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E50540713385304A5F9315F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9B01CC6B814352B7ACFA6795 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				045F674559E6949EEDB40CDF /* Frequency */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3567DA96ABBD2CBAC79FBC22 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2AEB689DA1034C1E6C95CB9B /* ClueTimerView.swift in Sources */,
+				D23210544A683B61B0EE7959 /* Constants.swift in Sources */,
+				10BBA10C5413C0B98915B950 /* ContentView.swift in Sources */,
+				F321C3A09B36659AFEFFE2FA /* FrequencyApp.swift in Sources */,
+				CA93162C477A8764E9D0410A /* FrequencyTheme.swift in Sources */,
+				293D22C8ECB36FBA59E34101 /* GameModels.swift in Sources */,
+				B718F69FC0DACF85F82A02C0 /* GameOverView.swift in Sources */,
+				174DE2003A389C16B7EF3C5A /* GameView.swift in Sources */,
+				90216A39D85473F7333C13FC /* HomeView.swift in Sources */,
+				13D9E2C4D77A7F462B267F38 /* LobbyView.swift in Sources */,
+				4D82FEDDA8AA18BEFD81920D /* PlayerListView.swift in Sources */,
+				CF43FB74714E711CC965551C /* PlayerStore.swift in Sources */,
+				F228238FCA181E8C1DA4CFDF /* RoomCode.swift in Sources */,
+				EAA9F04E005BE33D22B663EC /* RoomService.swift in Sources */,
+				2D5B8866928A8CC5A19469F0 /* RoomStore.swift in Sources */,
+				8C30D2BB07BF04DB8680A582 /* Scoring.swift in Sources */,
+				DAE54C9B6A84D48C65DBEB83 /* SoundService.swift in Sources */,
+				89AD81EDCD0CBFC4739EF8FD /* SpectrumSliderView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		35B1CA432CEBEDFA2A681376 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B8023C8C9B9AE52F50F8BDBF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		DB1C8610087FD551F4AFB0B6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Frequency/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.frequency.app;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FAC5A382AC9E6AE408947B0D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Frequency/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.frequency.app;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		85852BFF40BAB24A57C2AA60 /* Build configuration list for PBXProject "Frequency" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				35B1CA432CEBEDFA2A681376 /* Debug */,
+				B8023C8C9B9AE52F50F8BDBF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		944B11108838D188A56ADD04 /* Build configuration list for PBXNativeTarget "Frequency" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FAC5A382AC9E6AE408947B0D /* Debug */,
+				DB1C8610087FD551F4AFB0B6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E50540713385304A5F9315F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.25.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		46F172E43C06B2A928760A0F /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E50540713385304A5F9315F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		71466AD46270229C3747448C /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E50540713385304A5F9315F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		C783FB6A7C275DAB72E998CF /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E50540713385304A5F9315F6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = EBDA4E433E276053A4CFB463 /* Project object */;
+}
